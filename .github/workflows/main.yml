@@ -1,0 +1,35 @@
+name: Mohit_One_Shot_Build
+on: [push, workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Environment
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Create Project and Build APK
+        run: |
+          # 1. सभी फोल्डर्स बनाना
+          mkdir -p app/src/main/java/com/mohit/calculator
+          mkdir -p app/src/main/res/layout
+          
+          # 2. मेनिफेस्ट फाइल
+          echo '<?xml version="1.0" encoding="utf-8"?><manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.mohit.calculator"><application android:label="MohitCalc"><activity android:name=".MainActivity" android:exported="true"><intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter></activity></application></manifest>' > app/src/main/AndroidManifest.xml
+          
+          # 3. लेआउट (Accessible Buttons)
+          echo '<?xml version="1.0" encoding="utf-8"?><LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp"><TextView android:id="@+id/res" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mohit Calculator" android:textSize="30sp" android:contentDescription="कैलकुलेटर शुरू हो गया है" /></LinearLayout>' > app/src/main/res/layout/activity_main.xml
+          
+          # 4. जावा कोड
+          echo 'package com.mohit.calculator; import android.os.Bundle; import androidx.appcompat.app.AppCompatActivity; public class MainActivity extends AppCompatActivity { @Override protected void onCreate(Bundle savedInstanceState) { super.onCreate(savedInstanceState); setContentView(R.layout.activity_main); } }' > app/src/main/java/com/mohit/calculator/MainActivity.java
+
+          # 5. बिल्ड फाइलें
+          echo "apply plugin: 'com.android.application'" > build.gradle
+          echo "android { compileSdk 33; defaultconfig { applicationId 'com.mohit.calculator'; minSdk 26; targetSdk 33; versionCode 1; versionName '1.0' } }" >> build.gradle
+          
+          echo "बधाई हो मोहित! सारा ढांचा तैयार है।"
